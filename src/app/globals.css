@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  --bm-primary: #2AC1BC;
+  --bm-primary-dark: #1fa8a4;
+  --bm-yellow: #FFDE00;
+  --bm-yellow-dark: #e5c800;
+  --bm-bg: #F5F5F5;
+  --bm-card: #FFFFFF;
+  --bm-text: #191919;
+  --bm-text-sub: #888888;
+  --bm-border: #EEEEEE;
+  --bm-red: #FF4D4D;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bm-bg);
+  color: var(--bm-text);
+  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.bm-card {
+  background: var(--bm-card);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.bm-btn-primary {
+  background: var(--bm-primary);
+  color: white;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+.bm-btn-primary:hover {
+  background: var(--bm-primary-dark);
+}
+.bm-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.bm-btn-yellow {
+  background: var(--bm-yellow);
+  color: var(--bm-text);
+  border-radius: 12px;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+.bm-btn-yellow:hover {
+  background: var(--bm-yellow-dark);
+}
+
+.bm-input {
+  width: 100%;
+  border: 1.5px solid var(--bm-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.15s;
+  background: #FAFAFA;
+}
+.bm-input:focus {
+  border-color: var(--bm-primary);
+  background: white;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 식당 카드 호버 */
+.restaurant-card {
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.restaurant-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important;
+}
+
+/* 스켈레톤 */
+@keyframes skeleton-shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #EBEBEB 25%, #F5F5F5 50%, #EBEBEB 75%);
+  background-size: 800px 100%;
+  animation: skeleton-shimmer 1.4s ease infinite;
+  border-radius: 8px;
+}
+
+/* 스크롤바 */
+::-webkit-scrollbar {
+  height: 4px;
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 2px;
+}
