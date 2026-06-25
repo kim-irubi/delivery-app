@@ -70,6 +70,7 @@ export default function ReviewForm({ orderId }: { orderId: string }) {
         onChange={(e) => setContent(e.target.value)}
         placeholder="맛이 어떠셨나요? (선택)"
         rows={2}
+        maxLength={500}
         style={{
           width: '100%', padding: '10px 12px', fontSize: 13,
           border: '1.5px solid #E8E8E8', borderRadius: 8, resize: 'none',

@@ -105,7 +105,7 @@ export default async function AdminPage() {
                     {order.totalPrice.toLocaleString()}원
                   </span>
                   {nextStatus && nextLabel ? (
-                    <StatusButton orderId={order.id} nextStatus={nextStatus} label={nextLabel} />
+                    <StatusButton orderId={order.id} currentStatus={order.status} label={nextLabel} />
                   ) : (
                     <div style={{
                       fontSize: 12, color: '#52C41A', fontWeight: 700,

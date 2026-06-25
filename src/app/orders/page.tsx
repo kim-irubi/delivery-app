@@ -88,42 +88,42 @@ export default async function OrdersPage() {
                   padding: '14px 20px', borderBottom: '1px solid #F5F5F5',
                   display: 'flex', alignItems: 'center',
                 }}>
-                  {(['접수', '배달중', '완료'] as const).map((step, i) => {
-                    const stepMeta = STATUS_META[step]
-                    const isDone = order.status === '완료'
-                      ? true
-                      : order.status === '배달중'
-                        ? step === '접수' || step === '배달중'
-                        : step === '접수'
-                    return (
-                      <div key={step} style={{ display: 'flex', alignItems: 'center', flex: i < 2 ? 1 : 'none' }}>
-                        <div style={{ textAlign: 'center', minWidth: 52 }}>
-                          <div style={{
-                            width: 36, height: 36, borderRadius: '50%',
-                            background: isDone ? stepMeta.bg : '#F5F5F5',
-                            border: order.status === step ? `2px solid ${stepMeta.color}` : '2px solid transparent',
-                            display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            fontSize: 16, margin: '0 auto 4px',
-                          }}>
-                            {stepMeta.emoji}
+                  {(() => {
+                    const STATUS_ORDER = ['접수', '배달중', '완료'] as const
+                    const statusIdx = STATUS_ORDER.indexOf(order.status as typeof STATUS_ORDER[number])
+                    return STATUS_ORDER.map((step, i) => {
+                      const stepMeta = STATUS_META[step]
+                      const isDone = statusIdx >= i
+                      return (
+                        <div key={step} style={{ display: 'flex', alignItems: 'center', flex: i < 2 ? 1 : 'none' }}>
+                          <div style={{ textAlign: 'center', minWidth: 52 }}>
+                            <div style={{
+                              width: 36, height: 36, borderRadius: '50%',
+                              background: isDone ? stepMeta.bg : '#F5F5F5',
+                              border: order.status === step ? `2px solid ${stepMeta.color}` : '2px solid transparent',
+                              display: 'flex', alignItems: 'center', justifyContent: 'center',
+                              fontSize: 16, margin: '0 auto 4px',
+                            }}>
+                              {stepMeta.emoji}
+                            </div>
+                            <div style={{
+                              fontSize: 11, fontWeight: order.status === step ? 800 : 500,
+                              color: isDone ? stepMeta.color : '#CCC',
+                            }}>
+                              {step}
+                            </div>
                           </div>
-                          <div style={{
-                            fontSize: 11, fontWeight: order.status === step ? 800 : 500,
-                            color: isDone ? stepMeta.color : '#CCC',
-                          }}>
-                            {step}
-                          </div>
+                          {/* Bug A fix: connector is blue only when the NEXT step is also reached */}
+                          {i < 2 && (
+                            <div style={{
+                              flex: 1, height: 2, marginBottom: 14,
+                              background: statusIdx > i ? '#2AC1BC' : '#F0F0F0',
+                            }} />
+                          )}
                         </div>
-                        {i < 2 && (
-                          <div style={{
-                            flex: 1, height: 2, marginBottom: 14,
-                            background: isDone && !(order.status === '접수' && step === '접수')
-                              ? '#2AC1BC' : '#F0F0F0',
-                          }} />
-                        )}
-                      </div>
-                    )
-                  })}
+                      )
+                    })
+                  })()}
                 </div>
 
                 {/* 주문 아이템 */}

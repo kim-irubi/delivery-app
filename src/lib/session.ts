@@ -2,7 +2,10 @@ import 'server-only'
 import { SignJWT, jwtVerify } from 'jose'
 import { cookies } from 'next/headers'
 
-const secretKey = process.env.SESSION_SECRET!
+const secretKey = process.env.SESSION_SECRET
+if (!secretKey) {
+  throw new Error('SESSION_SECRET 환경변수가 설정되지 않았습니다. Vercel 프로젝트 설정에서 추가하세요.')
+}
 const encodedKey = new TextEncoder().encode(secretKey)
 
 export type SessionPayload = {

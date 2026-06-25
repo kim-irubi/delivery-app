@@ -28,6 +28,7 @@ export const getRestaurants = unstable_cache(
                 OR: [
                   { name: { contains: search, mode: 'insensitive' } },
                   { description: { contains: search, mode: 'insensitive' } },
+                  { menuItems: { some: { name: { contains: search, mode: 'insensitive' } } } },
                 ],
               }
             : {},

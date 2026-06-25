@@ -5,18 +5,18 @@ import { updateOrderStatus } from '@/actions/orders'
 
 type Props = {
   orderId: string
-  nextStatus: string
+  currentStatus: string  // Bug 2 fix: pass current status for server-side transition validation
   label: string
 }
 
-export default function StatusButton({ orderId, nextStatus, label }: Props) {
+export default function StatusButton({ orderId, currentStatus, label }: Props) {
   const [pending, startTransition] = useTransition()
 
-  const bgColor = nextStatus === '배달중' ? '#4A90E2' : '#52C41A'
+  const bgColor = currentStatus === '접수' ? '#4A90E2' : '#52C41A'
 
   function handleClick() {
     startTransition(async () => {
-      await updateOrderStatus(orderId, nextStatus)
+      await updateOrderStatus(orderId, currentStatus)
     })
   }
 

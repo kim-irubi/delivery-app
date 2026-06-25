@@ -1,7 +1,7 @@
 'use client'
 
+import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
 import { CATEGORY_META } from '@/lib/categoryImages'
 
 type State = { search: string; category: string }
@@ -22,7 +22,7 @@ function HeroBannerInner({ totalCount }: { totalCount: number }) {
       setVisible(true)
     }, 180)
     return () => clearTimeout(t)
-  }, [search, category])
+  }, [search, category, current.search, current.category])
 
   const emoji = current.search
     ? '🔍'
@@ -79,9 +79,6 @@ function HeroBannerInner({ totalCount }: { totalCount: number }) {
     </div>
   )
 }
-
-// useSearchParams는 Suspense 필요
-import { Suspense } from 'react'
 
 function BannerFallback({ totalCount }: { totalCount: number }) {
   return (

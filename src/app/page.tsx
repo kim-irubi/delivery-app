@@ -25,7 +25,13 @@ export default async function HomePage({
       <HeroBanner totalCount={totalCount} />
 
       {/* 검색창 */}
-      <Suspense>
+      <Suspense fallback={
+        <div style={{
+          height: 50, background: 'white', borderRadius: 50,
+          border: '2px solid #E8E8E8', marginBottom: 20,
+          boxShadow: '0 2px 6px rgba(0,0,0,0.04)',
+        }} />
+      }>
         <SearchBar initialValue={search} />
       </Suspense>
 

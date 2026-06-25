@@ -66,7 +66,7 @@ export default function MenuSection({
   }
 
   return (
-    <div style={{ display: 'flex', gap: 20, alignItems: 'flex-start' }}>
+    <div className="menu-layout">
       {/* 메뉴 목록 */}
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 18, fontWeight: 800, color: '#191919', marginBottom: 14 }}>
@@ -137,7 +137,7 @@ export default function MenuSection({
       </div>
 
       {/* 장바구니 패널 */}
-      <div style={{ width: 280, flexShrink: 0, position: 'sticky', top: 80 }}>
+      <div className="cart-panel">
         <div style={{
           background: 'white',
           borderRadius: 20,

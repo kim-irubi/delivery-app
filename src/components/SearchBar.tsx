@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export default function SearchBar({ initialValue = '' }: { initialValue?: string }) {
   const router = useRouter()
@@ -9,6 +9,15 @@ export default function SearchBar({ initialValue = '' }: { initialValue?: string
   const [value, setValue] = useState(initialValue)
   const [focused, setFocused] = useState(false)
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined)
+
+  // cleanup pending debounce timer on unmount
+  useEffect(() => () => clearTimeout(timerRef.current), [])
+
+  // sync input value with URL when user navigates via browser back/forward
+  useEffect(() => {
+    clearTimeout(timerRef.current)
+    setValue(searchParams.get('search') ?? '')
+  }, [searchParams])
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const val = e.target.value

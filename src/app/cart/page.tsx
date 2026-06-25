@@ -37,20 +37,20 @@ function CartContent() {
     setError('')
     try {
       const result = await placeOrder(restaurantId, items)
+      // placeOrder는 성공 시 redirect() → NEXT_REDIRECT 예외를 던지므로
+      // 여기에 도달했다면 반드시 에러 응답
       if (result?.error) {
         setError(result.error)
-      } else {
-        router.push('/orders')
+        setLoading(false) // Bug 4 fix: only reset loading on error, not on redirect
       }
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : ''
       if (msg.includes('NEXT_REDIRECT')) {
-        // placeOrder가 /orders/success 또는 /auth/login으로 redirect — 따라간다
+        // redirect 중 — 컴포넌트가 곧 언마운트되므로 state 변경 금지
         return
       }
       setError('주문 중 오류가 발생했습니다.')
-    } finally {
-      setLoading(false)
+      setLoading(false) // Bug 4 fix: only reset loading on actual error
     }
   }
 

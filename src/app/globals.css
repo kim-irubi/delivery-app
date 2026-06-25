@@ -98,6 +98,28 @@ body {
   border-radius: 8px;
 }
 
+/* 메뉴 + 장바구니 레이아웃 — 모바일에서 세로 스택 */
+.menu-layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.menu-layout .cart-panel {
+  width: 280px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 80px;
+}
+@media (max-width: 700px) {
+  .menu-layout {
+    flex-direction: column;
+  }
+  .menu-layout .cart-panel {
+    width: 100%;
+    position: static;
+  }
+}
+
 /* 스크롤바 */
 ::-webkit-scrollbar {
   height: 4px;

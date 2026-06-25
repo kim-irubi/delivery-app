@@ -50,8 +50,8 @@ export default function Navbar({ user }: NavbarProps) {
               <Link href="/orders" style={{ fontSize: 14, color: '#191919', textDecoration: 'none', padding: '6px 12px', borderRadius: 8, fontWeight: 600 }}>
                 주문내역
               </Link>
-              <Link href="/cart" style={{ fontSize: 14, color: '#191919', textDecoration: 'none', padding: '6px 12px', borderRadius: 8, fontWeight: 600 }}>
-                🛒 장바구니
+              <Link href="/profile" style={{ fontSize: 14, color: '#191919', textDecoration: 'none', padding: '6px 12px', borderRadius: 8, fontWeight: 600 }}>
+                내 정보
               </Link>
               <button
                 onClick={handleLogout}

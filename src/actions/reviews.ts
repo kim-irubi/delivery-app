@@ -8,6 +8,7 @@ export async function createReview(orderId: string, rating: number, content: str
   const session = await getSession()
   if (!session) return { error: '로그인이 필요합니다.' }
   if (rating < 1 || rating > 5) return { error: '별점을 선택해주세요.' }
+  if (content.trim().length > 500) return { error: '리뷰는 500자 이내로 작성해주세요.' }
 
   const order = await prisma.order.findUnique({
     where: { id: orderId },
